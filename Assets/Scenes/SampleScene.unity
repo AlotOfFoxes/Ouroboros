@@ -458,7 +458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4adf0a3733185d49a79d759efc84f02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  player: {fileID: 854215438}
+  player: {fileID: 854215439}
 --- !u!1 &545130176
 GameObject:
   m_ObjectHideFlags: 0
@@ -768,7 +768,6 @@ GameObject:
   m_Component:
   - component: {fileID: 854215437}
   - component: {fileID: 854215436}
-  - component: {fileID: 854215438}
   - component: {fileID: 854215439}
   m_Layer: 0
   m_Name: Player
@@ -851,31 +850,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &854215438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 854215435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e889d7c0c507a9649b5cbb806dd70b4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
-  playerName: 
-  health: 0
-  maxHealth: 0
-  strenght: 0
-  consitution: 0
-  dexterity: 0
-  charisma: 0
-  intelligence: 0
-  wisdom: 0
-  level: 0
-  experience: 0
-  gridPosition: {x: 0, y: 0, z: 10}
-  depth: 0
 --- !u!114 &854215439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -890,7 +864,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
   tilemap: {fileID: 765083266}
   turnManager: {fileID: 1247881095}
-  player: {fileID: 854215438}
   log: {fileID: 1155633890}
 --- !u!1 &1016155548
 GameObject:

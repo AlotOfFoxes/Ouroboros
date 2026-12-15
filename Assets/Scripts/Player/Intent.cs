@@ -20,6 +20,7 @@ public enum IntentType
         Wear,
         OpenDoor,
         Move,
-        Wait
+        Wait,
+        OpenInventory
 
     }

@@ -8,6 +8,8 @@ public class GridManager : MonoBehaviour
     public PlayerControl playerControl;
     public Map dungeonMap;
     public MessageLogManager log;
+    public Player player;
+    public Action action;
     
 
     public int mapHeight = 30;
@@ -15,9 +17,14 @@ public class GridManager : MonoBehaviour
     public int iteration = 4;
     void Start()
     {
-        DungeonGenerator dungeonGenerator = new DungeonGenerator(mapLenght,mapHeight,iteration);
+        player = new Player();
+        playerControl.getPlayer(player);
+        
+        dungeonGenerator = new DungeonGenerator(mapLenght,mapHeight,iteration);
         dungeonMap = dungeonGenerator.GenerateDungeon();
         playerControl.getMap(dungeonMap);
+        action = new Action(player, dungeonMap, log);
+        playerControl.getAction(action);
         RefreshEverything();
         log.WelcomingMessage();
     }

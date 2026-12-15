@@ -2,15 +2,28 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public Player player;
+    public PlayerControl player;
+
+    Vector3 cameraSetBack = new Vector3(0,0,-10);
     void Start()
     {
-        transform.position = new Vector3Int(player.gridPosition.x,player.gridPosition.y,-10 );
+        
     }
 
     // Update is called once per frame
     void LateUpdate()
     {
-        transform.position = new Vector3Int(player.gridPosition.x , player.gridPosition.y, -10 );
+        MoveCamera(player.transform.position);
+    }
+
+    public void MoveCamera(Vector3 playerPosition)
+    {
+
+        Vector3 cameraPosition = playerPosition + cameraSetBack;
+        transform.position = cameraPosition;
+    }
+    public void CameraGetPlayer(PlayerControl player)
+    {
+        this.player = player; 
     }
 }

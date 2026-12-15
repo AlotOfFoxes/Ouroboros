@@ -10,7 +10,7 @@ public class MessageLogManager : MonoBehaviour
 
     public void AddToLog(string message)
     {
-        log.Add(message + "\n");
+        log.Add("+" + message + "\n");
         string newMessages = string.Empty;
         int start = Mathf.Max(0, log.Count - 5);
         for (int i = start; i < log.Count; i++)
@@ -22,9 +22,7 @@ public class MessageLogManager : MonoBehaviour
 
     public void WelcomingMessage()
     {
-        string welcomeMessage = "The air feels stale...\n";
-        log.Add(welcomeMessage);
-        currentMessages.text = welcomeMessage;
+        AddToLog("The air feels stale...");
     }
     
 }

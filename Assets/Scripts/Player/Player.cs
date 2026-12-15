@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : Entity
 {
     //CharacterInfo
     public string playerName;
@@ -19,8 +19,6 @@ public class Player : MonoBehaviour
     public int level;
     public float experience;
     //Position on the map
-    public Vector3Int gridPosition = new Vector3Int(0, 0, 0);
     public int depth;
-    [SerializeField] public List<item> inventory = new List<item>();
 }
 
