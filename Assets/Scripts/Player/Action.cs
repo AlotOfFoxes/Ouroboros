@@ -1,3 +1,4 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 
 
@@ -6,6 +7,8 @@ public class Action
     Entity entity;
     Map currentMap;
     MessageLogManager log;
+    PlayerControl playerControl;
+    
     public Action(Entity entity, Map currentMap, MessageLogManager log)
     {
         this.entity = entity;
@@ -27,6 +30,8 @@ public class Action
             case IntentType.CloseDoor:
                 log.AddToLog("You close a door");
                 return true;
+            case IntentType.OpenInventory:
+                return false;
             default:
                 log.AddToLog("Unnassigned key");
                 return false;

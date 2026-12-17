@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -5,61 +7,89 @@ public class PlayerControl : MonoBehaviour
 {
     public Tilemap tilemap;
     public TurnManager turnManager;
-    public Map currentMap;
+    public Map CurrentMap { get; private set; }
     public MessageLogManager log;
     //public Action action;
-    public Player player;
-    public Action action;
-    
-    
+    public Player Player { get; private set; }
+    public Action Action { get; private set; }
+    public bool isInInventory { get; set; } = false;
+    public BoxUi boxUi;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-        player.gridPosition = currentMap.playerSpawn;
-        UpdatePlayerPosition();
-    }
-    // Update is called once per frame
     void Update()
     {
         if (ListenForInput())
         {
             UpdatePlayerPosition();
-            turnManager.EndTurn();    
+            turnManager.EndTurn();
         }
-        
+
     }
 
     public bool ListenForInput()
+    {
+        if (isInInventory) return HandleInventoryInput();
+        else return HandleNormalInput();
+    }
+
+    public bool HandleNormalInput()
     {
         foreach (char c in Input.inputString)
         {
             if (KeyBindings.keybindings.TryGetValue(c, out Intent intent))
             {
-                return action.TryAction(intent);
+                if (intent.action == IntentType.OpenInventory)
+                {
+                    OpenInventory();
+                }
+                else
+                    return Action.TryAction(intent);
             }
-            
         }
         return false;
     }
-    public void getMap(Map map)
+
+
+    public bool HandleInventoryInput()
     {
-        currentMap = map;
+        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.I))
+        {
+            CloseInventory();
+            return false;
+        }
+        return false;
     }
 
-    public void getPlayer(Player player)
+
+    public void SetMap(Map map)
     {
-        this.player = player;
-    }
-    public void getAction(Action action)
-    {
-        this.action = action;
+        CurrentMap = map;
     }
     public void UpdatePlayerPosition()
     {
-        transform.position = tilemap.GetCellCenterWorld(player.gridPosition);
+        transform.position = tilemap.GetCellCenterWorld(Player.gridPosition);
     }
+    public void InitializePlayer(Map map, Player player, Action action)
+    {
+        CurrentMap = map;
+        Player = player;
+        Action = action;
+        player.gridPosition = CurrentMap.playerSpawn;
+        UpdatePlayerPosition();
+    }
+
+    public bool OpenInventory()
+    {
+        boxUi.Open();
+        isInInventory = true;
+        return false;
+    }
+
+    public bool CloseInventory()
+    {
+        boxUi.Close();
+        isInInventory = false;
+        return false;
+    }
+
 }
 

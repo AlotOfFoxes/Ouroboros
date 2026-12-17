@@ -11,6 +11,8 @@ public class ItemData
     public ItemCategory category;
     public string spriteID;
 
+    public char symbol;
+
     public ItemData()
     {
         

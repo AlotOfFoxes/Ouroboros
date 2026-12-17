@@ -20,5 +20,6 @@ public class Player : Entity
     public float experience;
     //Position on the map
     public int depth;
+    
 }
 

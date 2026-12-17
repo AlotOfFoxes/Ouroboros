@@ -6,6 +6,6 @@ public static class ItemDatabase
     {
         { ItemType.Dagger, new ItemData {
             name = "dagger", description = "A short blade.",
-            weight = 10, category = ItemCategory.Weapon } },
+            weight = 10, category = ItemCategory.Weapon, symbol = '/' } },
     };
 }

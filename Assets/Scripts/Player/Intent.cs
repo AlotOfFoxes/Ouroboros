@@ -21,6 +21,10 @@ public enum IntentType
         OpenDoor,
         Move,
         Wait,
-        OpenInventory
+        OpenInventory,
+        SelectUp,
+        SelectDown,
+        Confirm,
+        Quit
 
     }

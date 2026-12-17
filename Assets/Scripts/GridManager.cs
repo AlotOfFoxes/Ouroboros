@@ -10,6 +10,7 @@ public class GridManager : MonoBehaviour
     public MessageLogManager log;
     public Player player;
     public Action action;
+    public BoxUi boxUi;
     
 
     public int mapHeight = 30;
@@ -18,15 +19,12 @@ public class GridManager : MonoBehaviour
     void Start()
     {
         player = new Player();
-        playerControl.getPlayer(player);
-        
         dungeonGenerator = new DungeonGenerator(mapLenght,mapHeight,iteration);
         dungeonMap = dungeonGenerator.GenerateDungeon();
-        playerControl.getMap(dungeonMap);
         action = new Action(player, dungeonMap, log);
-        playerControl.getAction(action);
+        playerControl.InitializePlayer(dungeonMap, player, action );
         RefreshEverything();
-        log.WelcomingMessage();
+        log.AddToLog("The air feels stale...");
     }
 
     public void RefreshEverything()
