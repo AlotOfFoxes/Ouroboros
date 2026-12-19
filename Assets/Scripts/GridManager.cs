@@ -11,6 +11,7 @@ public class GridManager : MonoBehaviour
     public Player player;
     public Action action;
     public BoxUi boxUi;
+    public ItemMenu itemMenu;
     
 
     public int mapHeight = 30;
@@ -22,7 +23,8 @@ public class GridManager : MonoBehaviour
         dungeonGenerator = new DungeonGenerator(mapLenght,mapHeight,iteration);
         dungeonMap = dungeonGenerator.GenerateDungeon();
         action = new Action(player, dungeonMap, log);
-        playerControl.InitializePlayer(dungeonMap, player, action );
+        itemMenu = new ItemMenu(boxUi);
+        playerControl.InitializePlayer(dungeonMap.playerSpawn, player, action, dungeonMap, itemMenu);
         RefreshEverything();
         log.AddToLog("The air feels stale...");
     }

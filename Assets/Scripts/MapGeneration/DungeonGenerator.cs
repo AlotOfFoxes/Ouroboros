@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -34,7 +35,8 @@ public class DungeonGenerator
         PlayerSpawner playerspawner = new PlayerSpawner(dungeonGrid, roomsList);
         Vector3Int playerPosisiton = playerspawner.InitializeSpawn();
         Debug.Log($"the player position is{playerPosisiton}");
-        playerspawner.SetDagger(dungeonGrid, playerPosisiton); //Test to remove after implementation
+        playerspawner.SetDagger(dungeonGrid, playerPosisiton); //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        playerspawner.SetDagger(dungeonGrid, playerPosisiton); //Test to remove after implementation|
         Map dungeonMap = new Map(dungeonGrid, roomsList, playerPosisiton);
         return dungeonMap;
     }

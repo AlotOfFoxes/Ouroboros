@@ -14,5 +14,8 @@ public class BoxUi : MonoBehaviour
     public void Close()
     {
         gameObject.SetActive(false);
+    
     }
-}
+
+    
+}   

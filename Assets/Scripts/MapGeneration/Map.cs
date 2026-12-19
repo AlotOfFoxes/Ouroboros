@@ -22,11 +22,11 @@ public class Map
 
     public AmountOfItem HasItem(Vector3Int position)
     {
-        if(tiles[position.x , position.y].items.Count > 0)
+        if(tiles[position.x , position.y].items.Count == 1)
         {
             return AmountOfItem.Single;
         }
-        if(tiles[position.x , position.y].items.Count > 1)
+        if(tiles[position.x , position.y].items.Count >= 2)
         {
             return AmountOfItem.Multiple;
         }
@@ -55,5 +55,10 @@ public class Map
         
         tiles[position.x, position.y].items.RemoveAt(index);
         
+    }
+
+    public List<item> ListItems(Vector3Int position)
+    {
+        return tiles[position.x, position.y].items;
     }
 }
