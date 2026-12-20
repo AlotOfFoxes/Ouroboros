@@ -52,7 +52,6 @@ public class Action
 
     public ActionState TryGrab()
     {
-        Debug.Log(currentMap.HasItem(entity.gridPosition));
         if (currentMap.HasItem(entity.gridPosition) == Map.AmountOfItem.Single)
         {
             item selectedObject = currentMap.TakeItem(entity.gridPosition, 0);
@@ -62,7 +61,6 @@ public class Action
         }
         if (currentMap.HasItem(entity.gridPosition) == Map.AmountOfItem.Multiple)
         {
-            Debug.Log("detected multiple items"); //TEMP 
             return ActionState.NeedInput;
         }
         else
@@ -70,6 +68,12 @@ public class Action
             log.AddToLog("There's nothing to grab!");
             return ActionState.Failed;
         }
+    }
+
+    public void transferItem(int index)
+    {
+        item selectedObject = currentMap.TakeItem(entity.gridPosition, index);
+        entity.inventory.Add(selectedObject);
     }
 
    

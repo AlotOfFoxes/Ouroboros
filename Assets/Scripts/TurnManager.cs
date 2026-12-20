@@ -9,6 +9,7 @@ public class TurnManager : MonoBehaviour
 
     public void EndTurn()
     {
+        Debug.Log("turn Ended");
         isPlayerTurn = false;
         gridManager.RefreshEverything();
         isPlayerTurn = true;
