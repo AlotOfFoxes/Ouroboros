@@ -31,6 +31,18 @@ public class ItemMenu
         refreshMenu(playerIndex);
         return ActionState.Failed;
     }
+    public ActionState DropMenu(List<item> inventory) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
+    {
+        playerIndex = 0;
+        boxui.body.text = "";
+        selectedItem = new List<int>();
+        boxui.header.text = "Drop what?";
+        itemToDisplay = inventory;
+        mode = Mode.Drop;
+        boxui.Open();
+        refreshMenu(playerIndex);
+        return ActionState.Failed;
+    }
     public ActionState GrabMenu(List<item> itemOnGround) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
     {
         playerIndex = 0;
@@ -156,8 +168,12 @@ public class ItemMenu
 
         return selectedItem;
     }
+    public Mode MenuMode()
+    {
+        return mode;
+    }
 
-    private enum Mode
+    public enum Mode
     {
         Inventory,
         Grab,

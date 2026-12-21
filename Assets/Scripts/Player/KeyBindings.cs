@@ -17,6 +17,7 @@ public static class KeyBindings
         {'7', new Intent(IntentType.Move , Vector3Int.up + Vector3Int.left)},
         {'5', new Intent(IntentType.Wait)},
         {'i' , new Intent(IntentType.OpenInventory)},
+        {'d' , new Intent(IntentType.Drop)}
 
     };
 }

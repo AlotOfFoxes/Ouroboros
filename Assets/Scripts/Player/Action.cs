@@ -30,7 +30,9 @@ public class Action
                 log.AddToLog("You close a door");
                 return ActionState.Done;
             case IntentType.OpenInventory:
-                return ActionState.Failed;
+                return ActionState.NeedInput;
+            case IntentType.Drop:
+                return ActionState.NeedInput;
             default:
                 log.AddToLog("Unnassigned key");
                 return ActionState.Failed;

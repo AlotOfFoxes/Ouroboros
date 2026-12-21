@@ -9,7 +9,7 @@ public class PlayerControl : MonoBehaviour
     public Tilemap tilemap;
     public TurnManager turnManager;
     public MessageLogManager log;
-    public ItemMenu Menu {get; private set;}
+    public ItemMenu Menu { get; private set; }
     public Map CurrentMap { get; private set; }
     //public Action action;
     public Player Player { get; private set; }
@@ -40,36 +40,35 @@ public class PlayerControl : MonoBehaviour
         {
             if (KeyBindings.keybindings.TryGetValue(c, out Intent intent))
             {
-                if (intent.action == IntentType.OpenInventory) //Have to remove and replace with the NeedInput line of the tree. For testing TODO
+                switch (Action.TryAction(intent))
                 {
-                    isInUI = true;
-                    Menu.InventoryMenu(Player.inventory); 
-                }
-                else
-                    if (Action.TryAction(intent) == ActionState.NeedInput)
-                    {
-                        
+                    case ActionState.Done: return ActionState.Done;
+                    case ActionState.Failed: return ActionState.Failed;
+                    case ActionState.NeedInput:
                         switch (intent.action)
                         {
                             case IntentType.Grab:
                                 isInUI = true;
-                                Debug.Log(CurrentMap.ListItems(Player.gridPosition));
                                 Menu.GrabMenu(CurrentMap.ListItems(Player.gridPosition));
-                                break;
+                                return ActionState.Failed;
+                            case IntentType.OpenInventory:
+                                isInUI = true;
+                                Menu.InventoryMenu(Player.inventory);
+                                return ActionState.Failed;
+                            case IntentType.Drop:
+                                isInUI = true;
+                                Menu.DropMenu(Player.inventory);
+                                return ActionState.Failed;
                             default:
-                                break;
+                                return ActionState.Failed;
                         }
-                    }                                //Need to refactor so more readable. Grabbing nothing returns a turn had ended :(
-                    else
-                        {
-                            return ActionState.Done;
-                        }
-                    }
+                    default: return ActionState.Failed;
+                }
             }
-            return ActionState.Failed;
+            else return ActionState.Failed;
         }
-
-
+        return ActionState.Failed;
+    }
     public ActionState HandleInventoryInput()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -85,25 +84,38 @@ public class PlayerControl : MonoBehaviour
             Menu.receiveInput("SELECT");
         if (Input.GetKeyDown(KeyCode.Keypad4))
             Menu.receiveInput("UNSELECT");
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)){
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        {
+            List<int> selectedItem = Menu.receiveInput("CONFIRM");
+            switch (Menu.MenuMode())
+            {
+                case ItemMenu.Mode.Grab:
+                    if (selectedItem.Count != 0)
+                    {
+                        foreach (int index in selectedItem)
+                        {
+                            item item = CurrentMap.TakeItem(Player.gridPosition, index);
+                            Player.inventory.Add(item);
+                            CloseUI();
+                        }
+                        return ActionState.Done;
+                    }
+                    else if (selectedItem.Count == 0)
+                    {
+                        CloseUI();
+                        return ActionState.Failed;
+                    }
+                    return ActionState.Failed;
 
-            List<int> selectedItem = new List<int>();
-            selectedItem = Menu.receiveInput("CONFIRM");
-            if(selectedItem != null)
-            {
-                foreach (int index in selectedItem)
-                {                                                  
-                    item item = CurrentMap.TakeItem(Player.gridPosition, index); 
-                    Player.inventory.Add(item);
-                    CloseUI();
-                }
+                case ItemMenu.Mode.Inventory:
+                    return ActionState.Failed;
+
+                case ItemMenu.Mode.Drop:
+                    return ActionState.Failed;
             }
-            else
-            {
-                CloseUI();
-            }
-        }
             
+        }
+
         return ActionState.Failed;
     }
     public void UpdatePlayerPosition()
@@ -115,7 +127,7 @@ public class PlayerControl : MonoBehaviour
         Player = player;
         Action = action;
         CurrentMap = map;
-        Menu = menu; 
+        Menu = menu;
         player.gridPosition = SpawnPoint;
         UpdatePlayerPosition();
     }

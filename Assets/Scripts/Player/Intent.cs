@@ -22,9 +22,8 @@ public enum IntentType
         Move,
         Wait,
         OpenInventory,
-        SelectUp,
-        SelectDown,
         Confirm,
-        Quit
+        Quit,
+        Drop
 
     }
