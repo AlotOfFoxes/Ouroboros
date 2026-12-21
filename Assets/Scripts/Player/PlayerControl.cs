@@ -43,7 +43,7 @@ public class PlayerControl : MonoBehaviour
                 if (intent.action == IntentType.OpenInventory) //Have to remove and replace with the NeedInput line of the tree. For testing TODO
                 {
                     isInUI = true;
-                    Menu.InventoryMenu(Player.inventory); //Needs actual fonction for Inventory. For now only open UI for testing TODO
+                    Menu.InventoryMenu(Player.inventory); 
                 }
                 else
                     if (Action.TryAction(intent) == ActionState.NeedInput)
@@ -58,21 +58,12 @@ public class PlayerControl : MonoBehaviour
                                 break;
                             default:
                                 break;
-
-
                         }
-                    }
-
-
-
+                    }                                //Need to refactor so more readable. Grabbing nothing returns a turn had ended :(
                     else
                         {
                             return ActionState.Done;
                         }
-
-
-
-
                     }
             }
             return ActionState.Failed;
@@ -101,11 +92,15 @@ public class PlayerControl : MonoBehaviour
             if(selectedItem != null)
             {
                 foreach (int index in selectedItem)
-                {                                                   //needs work around, only works if player select from top to bottom. 
-                    item item = CurrentMap.TakeItem(Player.gridPosition, index); //if not, item gets slide to the left in the list TODO
+                {                                                  
+                    item item = CurrentMap.TakeItem(Player.gridPosition, index); 
                     Player.inventory.Add(item);
                     CloseUI();
                 }
+            }
+            else
+            {
+                CloseUI();
             }
         }
             

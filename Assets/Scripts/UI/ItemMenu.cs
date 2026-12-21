@@ -1,8 +1,7 @@
-
-using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
+
 
 public class ItemMenu
 {
@@ -11,6 +10,9 @@ public class ItemMenu
     string _body = null;
     public List<item> itemToDisplay;
     public List<int> selectedItem;
+    private Mode mode;
+
+    //Add a enum variable which tells the class which mode it is in so that the input handler can return different methods. 
 
 
     public ItemMenu(BoxUi boxui)
@@ -24,8 +26,9 @@ public class ItemMenu
         selectedItem = new List<int>();
         boxui.header.text = "Inventory";
         itemToDisplay = inventory;
+        mode = Mode.Inventory;
         boxui.Open();
-        refreshGrabMenu(playerIndex);
+        refreshMenu(playerIndex);
         return ActionState.Failed;
     }
     public ActionState GrabMenu(List<item> itemOnGround) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
@@ -35,12 +38,13 @@ public class ItemMenu
         selectedItem = new List<int>();
         boxui.header.text = "Grab what?";
         itemToDisplay = itemOnGround;
+        mode = Mode.Grab;
         boxui.Open();
-        refreshGrabMenu(playerIndex);
+        refreshMenu(playerIndex);
         return ActionState.Failed;
     }
 
-    private void refreshGrabMenu(int playerIndex) //Need to reformate so usable in mutilple instances. Or overload. 
+    private void refreshMenu(int playerIndex) //Need to reformate so usable in mutilple instances. Or overload. 
     {
         _body = null;
         for (int currentindex = 0; currentindex < itemToDisplay.Count; currentindex++)
@@ -69,31 +73,27 @@ public class ItemMenu
         {
             if (playerIndex == 0)
             {
-                Debug.Log($"{playerIndex} 1 option");
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
             else
             {
                 playerIndex -= 1;
-                Debug.Log($"{playerIndex} 2 option");
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
         }
         if (intent == "DOWN")
         {
-            if (playerIndex == itemToDisplay.Count -1)
+            if (playerIndex == itemToDisplay.Count - 1)
             {
-                Debug.Log($"{playerIndex} 3 option");
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
             else
             {
                 playerIndex += 1;
-                Debug.Log($"{playerIndex} 4 option");
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
         }
@@ -101,28 +101,40 @@ public class ItemMenu
         {
             if (IsItemAlreadyAdded(playerIndex))
             {
-                Debug.Log("This item is already selected");
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
             else
             {
                 selectedItem.Add(playerIndex);
-                refreshGrabMenu(playerIndex);
+                refreshMenu(playerIndex);
                 return null;
             }
         }
         if (intent == "UNSELECT")
         {
             selectedItem.Remove(playerIndex);
-            refreshGrabMenu(playerIndex);
+            refreshMenu(playerIndex);
             return null;
         }
         if (intent == "CONFIRM")
         {
+            switch (mode)
+            {
+                case Mode.Grab:
+                    GiveSelectedItem();
+                    refreshMenu(playerIndex);
+                    return GiveSelectedItem();
+
+                case Mode.Inventory:
+                    return null;
+            }
+
+
+
             GiveSelectedItem();
             Debug.Log("You've added item to your inventory");
-            refreshGrabMenu(playerIndex);
+            refreshMenu(playerIndex);
             return GiveSelectedItem();
         }
         return null;
@@ -139,6 +151,17 @@ public class ItemMenu
 
     public List<int> GiveSelectedItem()
     {
+        selectedItem.Sort();
+        selectedItem.Reverse();
+
         return selectedItem;
     }
+
+    private enum Mode
+    {
+        Inventory,
+        Grab,
+        Drop
+    }
+
 }
