@@ -49,12 +49,14 @@ public class Map
         RemoveItem(position , index);
         return selectedItem;
     }
+    public void PutItem(Vector3Int position, item selectedItem)
+    {
+        tiles[position.x, position.y].items.Add(selectedItem);
+    }
 
     public void RemoveItem(Vector3Int position, int index)
     {
-        
         tiles[position.x, position.y].items.RemoveAt(index);
-        
     }
 
     public List<item> ListItems(Vector3Int position)

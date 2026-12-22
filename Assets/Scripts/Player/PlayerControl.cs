@@ -111,6 +111,22 @@ public class PlayerControl : MonoBehaviour
                     return ActionState.Failed;
 
                 case ItemMenu.Mode.Drop:
+                    if (selectedItem.Count != 0)
+                    {
+                        foreach (int index in selectedItem)
+                        {
+                            item _item = Player.inventory[index];
+                            CurrentMap.PutItem(Player.gridPosition, _item);
+                            Player.inventory.RemoveAt(index);
+                            CloseUI();
+                        }
+                        return ActionState.Done;
+                    }
+                    else if (selectedItem.Count == 0)
+                    {
+                        CloseUI();
+                        return ActionState.Failed;
+                    }
                     return ActionState.Failed;
             }
             
