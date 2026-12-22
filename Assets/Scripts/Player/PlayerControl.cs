@@ -138,13 +138,13 @@ public class PlayerControl : MonoBehaviour
     {
         transform.position = tilemap.GetCellCenterWorld(Player.gridPosition);
     }
-    public void InitializePlayer(Vector3Int SpawnPoint, Player player, Action action, Map map, ItemMenu menu)
+    public void InitializePlayer(Player player, Action action, Map map, ItemMenu menu)
     {
         Player = player;
         Action = action;
         CurrentMap = map;
         Menu = menu;
-        player.gridPosition = SpawnPoint;
+        player.gridPosition = map.playerSpawn;
         UpdatePlayerPosition();
     }
 

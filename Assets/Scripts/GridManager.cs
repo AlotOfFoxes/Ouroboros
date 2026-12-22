@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GridManager : MonoBehaviour
@@ -6,33 +7,29 @@ public class GridManager : MonoBehaviour
     public MapRenderer mapRenderer;
     public ItemRenderer itemRenderer;
     public PlayerControl playerControl;
-    public Map dungeonMap;
     public MessageLogManager log;
     public Player player;
     public Action action;
     public BoxUi boxUi;
     public ItemMenu itemMenu;
-    
 
-    public int mapHeight = 30;
-    public int mapLenght = 52;
-    public int iteration = 4;
+    Map[] floors = new Map[5];
     void Start()
     {
         player = new Player();
-        dungeonGenerator = new DungeonGenerator(mapLenght,mapHeight,iteration);
-        dungeonMap = dungeonGenerator.GenerateDungeon();
-        action = new Action(player, dungeonMap, log);
+        dungeonGenerator = new DungeonGenerator(player.depth);
+        floors[player.depth] = dungeonGenerator.GenerateDungeon();
+        action = new Action(player, floors[player.depth], log);
         itemMenu = new ItemMenu(boxUi);
-        playerControl.InitializePlayer(dungeonMap.playerSpawn, player, action, dungeonMap, itemMenu);
+        playerControl.InitializePlayer(player, action, floors[player.depth], itemMenu);
         RefreshEverything();
         log.AddToLog("The air feels stale...");
     }
 
     public void RefreshEverything()
     {
-        mapRenderer.RenderMap(dungeonMap);
-        itemRenderer.RenderItem(dungeonMap);
+        mapRenderer.RenderMap(floors[player.depth]);
+        itemRenderer.RenderItem(floors[player.depth]);
     }
 }
 

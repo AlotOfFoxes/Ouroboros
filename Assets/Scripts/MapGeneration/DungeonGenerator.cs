@@ -8,14 +8,15 @@ public class DungeonGenerator
 {
     public int dungeonHeight;
     public int dungeonWidth;
-
     private int iteration;
+    private MapGenerationDatabase GenerationDatabase = new MapGenerationDatabase();
 
-    public DungeonGenerator(int dungeonWidth, int dungeonHeight, int iteration)
+    public DungeonGenerator(int depth)
     {
-        this.dungeonHeight = dungeonHeight;
-        this.dungeonWidth = dungeonWidth;
-        this.iteration = iteration;
+        GenData genData = GenerationDatabase.GenDatabase[depth];
+        dungeonHeight = genData.height;
+        dungeonWidth = genData.length;
+        iteration = genData.iteration;
     }
     
     public Map GenerateDungeon()
