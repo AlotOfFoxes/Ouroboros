@@ -63,4 +63,10 @@ public class Map
     {
         return tiles[position.x, position.y].items;
     }
+
+    public TileTypes ThisTileType(Vector3Int position)
+    {
+        
+        return tiles[position.x, position.y].tileType;
+    }
 }

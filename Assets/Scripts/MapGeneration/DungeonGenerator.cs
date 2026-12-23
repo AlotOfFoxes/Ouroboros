@@ -11,7 +11,7 @@ public class DungeonGenerator
     private int iteration;
     private MapGenerationDatabase GenerationDatabase = new MapGenerationDatabase();
 
-    public DungeonGenerator(int depth)
+    public void GetGenData(int depth)
     {
         GenData genData = GenerationDatabase.GenDatabase[depth];
         dungeonHeight = genData.height;
@@ -19,9 +19,9 @@ public class DungeonGenerator
         iteration = genData.iteration;
     }
     
-    public Map GenerateDungeon()
+    public Map GenerateDungeon(int depth)
     {
-        
+        GetGenData(depth);
         Tiles [,] dungeonGrid = new Tiles[dungeonWidth , dungeonHeight];
         Area gridSpan = new Area(new Vector3Int(0,0,0), new Vector3Int(dungeonWidth,dungeonHeight,0));
         InitializeDungeon(dungeonGrid);

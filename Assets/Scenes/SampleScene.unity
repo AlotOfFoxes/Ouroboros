@@ -1030,9 +1030,6 @@ MonoBehaviour:
   playerControl: {fileID: 854215439}
   log: {fileID: 1155633890}
   boxUi: {fileID: 958844394}
-  mapHeight: 30
-  mapLenght: 52
-  iteration: 4
 --- !u!1 &854215435
 GameObject:
   m_ObjectHideFlags: 0
@@ -1100,7 +1097,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6847130768412236191, guid: db0c9df35aa9bfd4ea844fb851e14fcb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dc1c8327dc354214a8e614d9750dae9d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

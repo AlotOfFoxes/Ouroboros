@@ -12,24 +12,26 @@ public class GridManager : MonoBehaviour
     public Action action;
     public BoxUi boxUi;
     public ItemMenu itemMenu;
+    public WorldData worldData;
 
-    Map[] floors = new Map[5];
     void Start()
     {
+        worldData = new WorldData(dungeonGenerator);
         player = new Player();
-        dungeonGenerator = new DungeonGenerator(player.depth);
-        floors[player.depth] = dungeonGenerator.GenerateDungeon();
-        action = new Action(player, floors[player.depth], log);
+        dungeonGenerator = new DungeonGenerator();
+        worldData = new WorldData(dungeonGenerator);
+        worldData.CreateFloor(player.depth);
+        action = new Action(player, log, worldData);
         itemMenu = new ItemMenu(boxUi);
-        playerControl.InitializePlayer(player, action, floors[player.depth], itemMenu);
+        playerControl.InitializePlayer(player, action, itemMenu, worldData);
         RefreshEverything();
         log.AddToLog("The air feels stale...");
     }
 
     public void RefreshEverything()
     {
-        mapRenderer.RenderMap(floors[player.depth]);
-        itemRenderer.RenderItem(floors[player.depth]);
+        mapRenderer.RenderMap(worldData.floors[player.depth]);
+        itemRenderer.RenderItem(worldData.floors[player.depth]);
     }
 }
 

@@ -24,6 +24,8 @@ public enum IntentType
         OpenInventory,
         Confirm,
         Quit,
-        Drop
+        Drop,
+        GoUpStair,
+        GoDownStair
 
     }

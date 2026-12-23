@@ -16,6 +16,7 @@ public class PlayerControl : MonoBehaviour
     public Action Action { get; private set; }
     public bool isInUI { get; set; } = false;
     public BoxUi boxUi;
+    public WorldData worldData;
 
     void Update()
     {
@@ -137,14 +138,17 @@ public class PlayerControl : MonoBehaviour
     public void UpdatePlayerPosition()
     {
         transform.position = tilemap.GetCellCenterWorld(Player.gridPosition);
+        CurrentMap = worldData.floors[Player.depth];
     }
-    public void InitializePlayer(Player player, Action action, Map map, ItemMenu menu)
+    public void InitializePlayer(Player player, Action action, ItemMenu menu, WorldData worldData)
     {
         Player = player;
         Action = action;
-        CurrentMap = map;
+        CurrentMap = worldData.floors[player.depth];
         Menu = menu;
-        player.gridPosition = map.playerSpawn;
+        this.worldData = worldData;
+        player.gridPosition = CurrentMap.playerSpawn;
+
         UpdatePlayerPosition();
     }
 

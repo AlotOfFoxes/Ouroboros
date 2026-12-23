@@ -1,5 +1,6 @@
 using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 public class Action
@@ -7,12 +8,15 @@ public class Action
     Entity entity;
     Map currentMap;
     MessageLogManager log;
+    WorldData worldData;
 
-    public Action(Entity entity, Map currentMap, MessageLogManager log)
+    public Action(Entity entity, MessageLogManager log, WorldData worldData)
     {
         this.entity = entity;
-        this.currentMap = currentMap;
+        this.currentMap = worldData.floors[entity.depth];
         this.log = log;
+        this.worldData = worldData;
+
     }
 
     public ActionState TryAction(Intent intent)
@@ -33,6 +37,10 @@ public class Action
                 return ActionState.NeedInput;
             case IntentType.Drop:
                 return ActionState.NeedInput;
+            case IntentType.GoUpStair:
+                return TryGoUpstair();
+            case IntentType.GoDownStair:
+                return TryGoDownStair();
             default:
                 log.AddToLog("Unnassigned key");
                 return ActionState.Failed;
@@ -76,6 +84,58 @@ public class Action
     {
         item selectedObject = currentMap.TakeItem(entity.gridPosition, index);
         entity.inventory.Add(selectedObject);
+    }
+
+    public ActionState TryGoDownStair()
+    {
+        if (currentMap.ThisTileType(entity.gridPosition) == TileTypes.Stairs)
+        {
+            log.AddToLog("You go down the stairs.");
+            entity.depth += 1;
+            if (worldData.floors[entity.depth] == null)
+            {
+                 worldData.CreateFloor(entity.depth);
+                 entity.gridPosition = worldData.floors[entity.depth].playerSpawn;
+                 currentMap = worldData.floors[entity.depth];
+            }
+            else
+            {
+                entity.gridPosition = worldData.floors[entity.depth].playerSpawn;
+                currentMap = worldData.floors[entity.depth];
+            }
+            return ActionState.Done;
+        }
+        else
+        {
+            log.AddToLog("No stairs to go down.");
+            return ActionState.Failed;
+        }
+        
+    }
+    public ActionState TryGoUpstair()
+    {
+        if (currentMap.ThisTileType(entity.gridPosition) == TileTypes.Stairs)
+        {
+            log.AddToLog("You go up the stairs.");
+            entity.depth -= 1;
+            if (worldData.floors[entity.depth] == null)
+            {
+               worldData.CreateFloor(entity.depth);
+               entity.gridPosition = worldData.floors[entity.depth].playerSpawn;
+               currentMap = worldData.floors[entity.depth];
+            }
+            else
+            {
+                entity.gridPosition = worldData.floors[entity.depth].playerSpawn;
+                currentMap = worldData.floors[entity.depth];
+            }
+            return ActionState.Done;
+        }
+        else
+        {
+            log.AddToLog("No stairs to go up.");
+            return ActionState.Failed;
+        }
     }
 
    
