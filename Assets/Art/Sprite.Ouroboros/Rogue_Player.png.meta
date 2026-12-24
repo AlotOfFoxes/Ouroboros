@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dc1c8327dc354214a8e614d9750dae9d
+guid: 01caf122a2f7d654fac3b1eaba9e9161
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4431397736521388875
-    second: Rogue_Player_0
+      213: -8354219628560748130
+    second: Rogue_Player 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Rogue_Player_0
+      name: Rogue_Player 1_0
       rect:
         serializedVersion: 2
         x: 5
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5bc2c28bc338082c0800000000000000
-      internalID: -4431397736521388875
+      spriteID: e917a08a289df0c80800000000000000
+      internalID: -8354219628560748130
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Rogue_Player_0: -4431397736521388875
+      Rogue_Player 1_0: -8354219628560748130
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

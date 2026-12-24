@@ -26,6 +26,8 @@ public enum IntentType
         Quit,
         Drop,
         GoUpStair,
-        GoDownStair
+        GoDownStair,
+        EquipWeapon,
+        EquipArmor
 
     }

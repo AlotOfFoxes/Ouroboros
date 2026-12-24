@@ -45,4 +45,10 @@ public class PlayerSpawner
         item dagger = new item(ItemType.Dagger); 
         dungeonGrid[playerPosition.x , playerPosition.y].items.Add(dagger);
     }
+
+    public void SetArmor(Tiles[,] dungeonGrid, Vector3Int playerPosition)
+    {
+        item leatherArmor = new item(ItemType.LeatherArmor); 
+        dungeonGrid[playerPosition.x , playerPosition.y].items.Add(leatherArmor);
+    }
 }

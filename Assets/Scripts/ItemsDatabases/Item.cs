@@ -17,6 +17,7 @@ public class item
 public enum ItemType
 {
     None,
-    Dagger
+    Dagger,
+    LeatherArmor
 }
 

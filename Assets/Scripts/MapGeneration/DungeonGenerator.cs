@@ -38,7 +38,7 @@ public class DungeonGenerator
         Debug.Log($"the player position is{playerPosisiton}");
         playerspawner.SetDagger(dungeonGrid, playerPosisiton); //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         playerspawner.SetDagger(dungeonGrid, playerPosisiton);
-        playerspawner.SetDagger(dungeonGrid, playerPosisiton); //Test to remove after implementation|
+        playerspawner.SetArmor(dungeonGrid, playerPosisiton); //Test to remove after implementation|
         Map dungeonMap = new Map(dungeonGrid, roomsList, playerPosisiton);
         return dungeonMap;
     }

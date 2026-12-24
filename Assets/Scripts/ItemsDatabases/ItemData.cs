@@ -25,5 +25,6 @@ public enum ItemCategory
     Weapon,
     Tool,
     Food,
-    Potion
+    Potion,
+    Armor 
 }

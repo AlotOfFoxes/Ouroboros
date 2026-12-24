@@ -28,6 +28,10 @@ public class PlayerControl : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Chooses between inventory or normal input, depending if the player is in ui.
+    /// </summary>
+    /// <returns>ActionState</returns>
     public ActionState ListenForInput()
     {
         if (isInUI) return HandleInventoryInput();
@@ -52,14 +56,26 @@ public class PlayerControl : MonoBehaviour
                                 isInUI = true;
                                 Menu.GrabMenu(CurrentMap.ListItems(Player.gridPosition));
                                 return ActionState.Failed;
+
                             case IntentType.OpenInventory:
                                 isInUI = true;
                                 Menu.InventoryMenu(Player.inventory);
                                 return ActionState.Failed;
+
                             case IntentType.Drop:
                                 isInUI = true;
                                 Menu.DropMenu(Player.inventory);
                                 return ActionState.Failed;
+
+                            case IntentType.EquipWeapon:
+                                isInUI = true;
+                                Menu.EquipWeaponMenu(Player.inventory);
+                                return ActionState.Failed; 
+                                 
+                            case IntentType.EquipArmor:
+                                isInUI = true;
+                                Menu.EquipArmorMenu(Player.inventory);
+                                return ActionState.Failed;     
                             default:
                                 return ActionState.Failed;
                         }

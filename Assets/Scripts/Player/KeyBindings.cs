@@ -18,6 +18,8 @@ public static class KeyBindings
         {'5', new Intent(IntentType.Wait)},
         {'i' , new Intent(IntentType.OpenInventory)},
         {'d' , new Intent(IntentType.Drop)},
+        {'w' , new Intent(IntentType.EquipWeapon)},
+        {'W' , new Intent(IntentType.EquipArmor)},
         {'>' , new Intent(IntentType.GoDownStair)},
         {'<' , new Intent(IntentType.GoUpStair)}
 

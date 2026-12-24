@@ -12,44 +12,68 @@ public class ItemMenu
     public List<int> selectedItem;
     private Mode mode;
 
-    //Add a enum variable which tells the class which mode it is in so that the input handler can return different methods. 
-
 
     public ItemMenu(BoxUi boxui)
     {
         this.boxui = boxui;
     }
-    public ActionState InventoryMenu(List<item> inventory) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
+    public ActionState InventoryMenu(List<item> inventory) 
     {
         playerIndex = 0;
         boxui.body.text = "";
         selectedItem = new List<int>();
         boxui.header.text = "Inventory";
-        itemToDisplay = inventory;
+        itemToDisplay = new List<item>(inventory);
         mode = Mode.Inventory;
         boxui.Open();
         refreshMenu(playerIndex);
         return ActionState.Failed;
     }
-    public ActionState DropMenu(List<item> inventory) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
+
+    public ActionState EquipWeaponMenu(List<item> inventory) 
+    {
+        playerIndex = 0;
+        boxui.body.text = "";
+        selectedItem = new List<int>();
+        boxui.header.text = "Wield what?";
+        itemToDisplay = new List<item>(inventory);
+        mode = Mode.EquipWeapon;
+        boxui.Open();
+        refreshMenu(playerIndex);
+        return ActionState.Failed;
+    }
+
+    public ActionState EquipArmorMenu(List<item> inventory) 
+    {
+        playerIndex = 0;
+        boxui.body.text = "";
+        selectedItem = new List<int>();
+        boxui.header.text = "Wear what?";
+        itemToDisplay = new List<item>(inventory);
+        mode = Mode.EquipArmor;
+        boxui.Open();
+        refreshMenu(playerIndex);
+        return ActionState.Failed;
+    }
+    public ActionState DropMenu(List<item> inventory) 
     {
         playerIndex = 0;
         boxui.body.text = "";
         selectedItem = new List<int>();
         boxui.header.text = "Drop what?";
-        itemToDisplay = inventory;
+        itemToDisplay = new List<item>(inventory);
         mode = Mode.Drop;
         boxui.Open();
         refreshMenu(playerIndex);
         return ActionState.Failed;
     }
-    public ActionState GrabMenu(List<item> itemOnGround) //needs to seperate into a menu that show data and takes input and put the actual action in the action logic. Needs a class basically. AGAIN.
+    public ActionState GrabMenu(List<item> itemOnGround) 
     {
         playerIndex = 0;
         boxui.body.text = "";
         selectedItem = new List<int>();
         boxui.header.text = "Grab what?";
-        itemToDisplay = itemOnGround;
+        itemToDisplay = new List<item>(itemOnGround);
         mode = Mode.Grab;
         boxui.Open();
         refreshMenu(playerIndex);
@@ -58,26 +82,42 @@ public class ItemMenu
 
     private void refreshMenu(int playerIndex) //Need to reformate so usable in mutilple instances. Or overload. 
     {
+        switch (mode)
+        {
+            case Mode.EquipWeapon:
+                FilterItem(ItemCategory.Weapon);
+                break;
+
+            case Mode.EquipArmor:  
+                FilterItem(ItemCategory.Armor);
+                break;
+
+            default: break;
+        }
+            
+
         _body = null;
         for (int currentindex = 0; currentindex < itemToDisplay.Count; currentindex++)
         {
             if (playerIndex == currentindex && IsItemAlreadyAdded(currentindex))
             {
-                _body += $">+{ItemDatabase.itemsData[itemToDisplay[playerIndex].itemType].name} \n";
+                _body += $">+{ItemDatabase.itemsData[itemToDisplay[currentindex].itemType].name} \n";
             }
             else if (IsItemAlreadyAdded(currentindex))
             {
-                _body += $"+{ItemDatabase.itemsData[itemToDisplay[playerIndex].itemType].name} \n";
+                _body += $"+{ItemDatabase.itemsData[itemToDisplay[currentindex].itemType].name} \n";
             }
             else if (playerIndex == currentindex)
             {
-                _body += $">{ItemDatabase.itemsData[itemToDisplay[playerIndex].itemType].name} \n";
+                _body += $">{ItemDatabase.itemsData[itemToDisplay[currentindex].itemType].name} \n";
             }
-            else _body += $"{ItemDatabase.itemsData[itemToDisplay[playerIndex].itemType].name} \n";
+            else _body += $"{ItemDatabase.itemsData[itemToDisplay[currentindex].itemType].name} \n";
             boxui.body.text = _body;
         }
 
+
     }
+
 
     public List<int> receiveInput(string intent)
     {
@@ -173,11 +213,26 @@ public class ItemMenu
         return mode;
     }
 
+    
+
+    public void FilterItem(ItemCategory filter)
+    {
+        foreach (item item in itemToDisplay)
+        {
+            if (ItemDatabase.itemsData[item.itemType].category != filter)
+            {
+                itemToDisplay.Remove(item);
+            }
+            else continue;
+        }
+    }
     public enum Mode
     {
         Inventory,
         Grab,
-        Drop
+        Drop,
+        EquipWeapon,
+        EquipArmor
     }
 
 }

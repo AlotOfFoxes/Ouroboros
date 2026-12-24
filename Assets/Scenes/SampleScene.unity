@@ -1097,7 +1097,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: dc1c8327dc354214a8e614d9750dae9d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 01caf122a2f7d654fac3b1eaba9e9161, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1895,6 +1895,8 @@ MonoBehaviour:
   itemSprite:
   - key: 1
     sprite: {fileID: 11400000, guid: bd57205f0176c0145af2fda531765c80, type: 2}
+  - key: 2
+    sprite: {fileID: 11400000, guid: 36d94227397429e40abf5f12f0a66190, type: 2}
 --- !u!4 &2111321298
 Transform:
   m_ObjectHideFlags: 0

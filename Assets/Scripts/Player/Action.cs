@@ -41,6 +41,10 @@ public class Action
                 return TryGoUpstair();
             case IntentType.GoDownStair:
                 return TryGoDownStair();
+            case IntentType.EquipWeapon:
+                return ActionState.NeedInput;
+            case IntentType.EquipArmor:
+                return ActionState.NeedInput;
             default:
                 log.AddToLog("Unnassigned key");
                 return ActionState.Failed;
