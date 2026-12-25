@@ -103,7 +103,7 @@ public class PlayerControl : MonoBehaviour
             Menu.receiveInput("UNSELECT");
         if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
         {
-            List<int> selectedItem = Menu.receiveInput("CONFIRM");
+            List<int> selectedItem = Menu.receiveInput("CONFIRM"); //TODO this needs to receive an item or item list and work with it. only drop and grab works with only index variable. 
             switch (Menu.MenuMode())
             {
                 case ItemMenu.Mode.Grab:
@@ -122,7 +122,7 @@ public class PlayerControl : MonoBehaviour
                         CloseUI();
                         return ActionState.Failed;
                     }
-                    return ActionState.Failed;
+                    return ActionState.Failed;                      
 
                 case ItemMenu.Mode.Inventory:
                     return ActionState.Failed;
@@ -145,6 +145,12 @@ public class PlayerControl : MonoBehaviour
                         return ActionState.Failed;
                     }
                     return ActionState.Failed;
+
+                /*case ItemMenu.Mode.EquipArmor:
+                    if (selectedItem[0] != null) //ITS A FUCKING INT ASAHAHASHDJKASDF doesn't give back an item object. 
+                    {
+                        
+                    }*/
             }
             
         }
