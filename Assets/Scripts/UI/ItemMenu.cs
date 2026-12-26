@@ -12,7 +12,7 @@ public class ItemMenu
     string _body = null;
     string second_body = null;
     public List<item> itemToDisplay;
-    public List<int> selectedItem;
+    public List<item> selectedItem;
     private Mode mode;
     private bool SingleChoice;
 
@@ -29,13 +29,13 @@ public class ItemMenu
     {
         playerIndex = 0;
         ReintializeMenuTexts();
-        selectedItem = new List<int>();
+        selectedItem = new List<item>();
         boxui.header.text = "Inventory";
         itemToDisplay = new List<item>(inventory);
         SingleChoice = false;
         mode = Mode.Inventory;
         boxui.Open();
-        refreshMenu(playerIndex);
+        refreshMenu();
         return ActionState.Failed;
     }
 
@@ -43,13 +43,13 @@ public class ItemMenu
     {
         playerIndex = 0;
         ReintializeMenuTexts();
-        selectedItem = new List<int>();
+        selectedItem = new List<item>();
         boxui.header.text = "Wield what?";
         itemToDisplay = new List<item>(inventory);
         SingleChoice = true;
         mode = Mode.EquipWeapon;
         boxui.Open();
-        refreshMenu(playerIndex);
+        refreshMenu();
         
         return ActionState.Failed;
     }
@@ -58,43 +58,43 @@ public class ItemMenu
     {
         playerIndex = 0;
         ReintializeMenuTexts();
-        selectedItem = new List<int>();
+        selectedItem = new List<item>();
         boxui.header.text = "Wear what?";
         itemToDisplay = new List<item>(inventory);
         SingleChoice = true;
         mode = Mode.EquipArmor;
         boxui.Open();
-        refreshMenu(playerIndex);
+        refreshMenu();
         return ActionState.Failed;
     }
     public ActionState DropMenu(List<item> inventory) 
     {
         playerIndex = 0;
         ReintializeMenuTexts();
-        selectedItem = new List<int>();
+        selectedItem = new List<item>();
         boxui.header.text = "Drop what?";
         itemToDisplay = new List<item>(inventory);
         SingleChoice = false;
         mode = Mode.Drop;
         boxui.Open();
-        refreshMenu(playerIndex);
+        refreshMenu();
         return ActionState.Failed;
     }
     public ActionState GrabMenu(List<item> itemOnGround) 
     {
         playerIndex = 0;
         ReintializeMenuTexts();
-        selectedItem = new List<int>();
+        selectedItem = new List<item>();
         boxui.header.text = "Grab what?";
         itemToDisplay = new List<item>(itemOnGround);
         SingleChoice = false;
         mode = Mode.Grab;
         boxui.Open();
-        refreshMenu(playerIndex);
+        refreshMenu();
         return ActionState.Failed;
     }
 
-    private void refreshMenu(int playerIndex) //Need to reformate so usable in mutilple instances. Or overload. 
+    private void refreshMenu() //Need to reformate so usable in mutilple instances. Or overload. 
     {
         switch (mode)
         {
@@ -159,19 +159,19 @@ public class ItemMenu
     }
 
 
-    public List<int> receiveInput(string intent)
+    public List<item> receiveInput(string intent)
     {
         if (intent == "UP")
         {
             if (playerIndex == 0)
             {
-                refreshMenu(playerIndex);
+                refreshMenu();
                 return null;
             }
             else
             {
                 playerIndex -= 1;
-                refreshMenu(playerIndex);
+                refreshMenu();
                 return null;
             }
         }
@@ -179,13 +179,13 @@ public class ItemMenu
         {
             if (playerIndex == itemToDisplay.Count - 1)
             {
-                refreshMenu(playerIndex);
+                refreshMenu();
                 return null;
             }
             else
             {
                 playerIndex += 1;
-                refreshMenu(playerIndex);
+                refreshMenu();
                 return null;
             }
         }
@@ -193,7 +193,7 @@ public class ItemMenu
         {
             if (IsItemAlreadyAdded(playerIndex))
             {
-                refreshMenu(playerIndex);
+                refreshMenu();
                 return null;
             }
             else
@@ -202,15 +202,15 @@ public class ItemMenu
                 {
                     selectedItem.Clear();
                 }
-                selectedItem.Add(playerIndex);
-                refreshMenu(playerIndex);
+                selectedItem.Add(itemToDisplay[playerIndex]);
+                refreshMenu();
                 return null;
             }
         }
         if (intent == "UNSELECT")
         {
-            selectedItem.Remove(playerIndex);
-            refreshMenu(playerIndex);
+            selectedItem.Remove(itemToDisplay[playerIndex]);
+            refreshMenu();
             return null;
         }
         if (intent == "CONFIRM")
@@ -219,7 +219,7 @@ public class ItemMenu
             {
                 case Mode.Grab:
                     GiveSelectedItem();
-                    refreshMenu(playerIndex);
+                    refreshMenu();
                     return GiveSelectedItem();
 
                 case Mode.Inventory:
@@ -234,26 +234,23 @@ public class ItemMenu
 
             GiveSelectedItem();
             Debug.Log("You've added item to your inventory");
-            refreshMenu(playerIndex);
+            refreshMenu();
             return GiveSelectedItem();
         }
         return null;
     }
     private bool IsItemAlreadyAdded(int playerIndex)
     {
-        foreach (int index in selectedItem)
-            if (index == playerIndex)
+        foreach (item item in selectedItem)
+            if (item == itemToDisplay[playerIndex])
             {
                 return true;
             }
         return false;
     }
 
-    public List<int> GiveSelectedItem()
+    public List<item> GiveSelectedItem()
     {
-        selectedItem.Sort();
-        selectedItem.Reverse();
-
         return selectedItem;
     }
     public Mode MenuMode()

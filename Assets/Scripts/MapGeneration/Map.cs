@@ -43,10 +43,10 @@ public class Map
         None
     }
 
-    public item TakeItem(Vector3Int position, int index)
+    public item TakeItem(Vector3Int position, item item)
     {
-        item selectedItem = tiles[position.x, position.y].items[index];
-        RemoveItem(position , index);
+        item selectedItem = item;
+        RemoveItem(position , item);
         return selectedItem;
     }
     public void PutItem(Vector3Int position, item selectedItem)
@@ -54,9 +54,9 @@ public class Map
         tiles[position.x, position.y].items.Add(selectedItem);
     }
 
-    public void RemoveItem(Vector3Int position, int index)
+    public void RemoveItem(Vector3Int position, item item )
     {
-        tiles[position.x, position.y].items.RemoveAt(index);
+        tiles[position.x, position.y].items.Remove(item);
     }
 
     public List<item> ListItems(Vector3Int position)

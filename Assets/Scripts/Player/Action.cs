@@ -68,7 +68,7 @@ public class Action
     {
         if (currentMap.HasItem(entity.gridPosition) == Map.AmountOfItem.Single)
         {
-            item selectedObject = currentMap.TakeItem(entity.gridPosition, 0);
+            item selectedObject = currentMap.TakeItem(entity.gridPosition, currentMap.tiles[entity.gridPosition.x, entity.gridPosition.y].items[0]);
             entity.inventory.Add(selectedObject);
             log.AddToLog($"You grab the {ItemDatabase.itemsData[selectedObject.itemType].name}");
             return ActionState.Done;
@@ -84,10 +84,9 @@ public class Action
         }
     }
 
-    public void transferItem(int index)
+    public void transferItem(item item)
     {
-        item selectedObject = currentMap.TakeItem(entity.gridPosition, index);
-        entity.inventory.Add(selectedObject);
+        entity.inventory.Add(item);
     }
 
     public ActionState TryGoDownStair()

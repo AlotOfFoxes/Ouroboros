@@ -103,16 +103,16 @@ public class PlayerControl : MonoBehaviour
             Menu.receiveInput("UNSELECT");
         if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
         {
-            List<int> selectedItem = Menu.receiveInput("CONFIRM"); //TODO this needs to receive an item or item list and work with it. only drop and grab works with only index variable. 
+            List<item> selectedItem = Menu.receiveInput("CONFIRM"); 
             switch (Menu.MenuMode())
             {
                 case ItemMenu.Mode.Grab:
                     if (selectedItem.Count != 0)
                     {
-                        foreach (int index in selectedItem)
+                        foreach (item item in selectedItem)
                         {
-                            item item = CurrentMap.TakeItem(Player.gridPosition, index);
-                            Player.inventory.Add(item);
+                            item itemToAdd = CurrentMap.TakeItem(Player.gridPosition, item);
+                            Player.inventory.Add(itemToAdd);
                             CloseUI();
                         }
                         return ActionState.Done;
@@ -130,11 +130,10 @@ public class PlayerControl : MonoBehaviour
                 case ItemMenu.Mode.Drop:
                     if (selectedItem.Count != 0)
                     {
-                        foreach (int index in selectedItem)
+                        foreach (item item in selectedItem)
                         {
-                            item _item = Player.inventory[index];
-                            CurrentMap.PutItem(Player.gridPosition, _item);
-                            Player.inventory.RemoveAt(index);
+                            Player.inventory.Remove(item);
+                            CurrentMap.PutItem(Player.gridPosition, item);
                             CloseUI();
                         }
                         return ActionState.Done;
@@ -146,11 +145,29 @@ public class PlayerControl : MonoBehaviour
                     }
                     return ActionState.Failed;
 
-                /*case ItemMenu.Mode.EquipArmor:
-                    if (selectedItem[0] != null) //ITS A FUCKING INT ASAHAHASHDJKASDF doesn't give back an item object. 
+                case ItemMenu.Mode.EquipArmor:
+                    if (selectedItem.Count != 0) 
                     {
-                        
-                    }*/
+                        Debug.Log("item has been equipped");
+                        return ActionState.Done;        //TODO will need more input
+                    }
+                    else
+                    {
+                        Debug.Log("No item to equip!");
+                        return ActionState.Failed;
+                    }
+
+                case ItemMenu.Mode.EquipWeapon:
+                    if (selectedItem.Count != 0) 
+                    {
+                        Debug.Log("item has been equipped");
+                        return ActionState.Done;        //TODO will need more input
+                    }
+                    else
+                    {
+                        Debug.Log("No item to equip!");
+                        return ActionState.Failed;
+                    }
             }
             
         }
